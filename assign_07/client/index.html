@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CalcNet</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #111; color: #fff; }
+    input, button { padding: 10px; margin: 5px; }
+    button { cursor: pointer; }
+    #result { font-size: 20px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>CalcNet - Distributed Calculator</h2>
+
+<input type="number" id="a" placeholder="Enter A">
+<input type="number" id="b" placeholder="Enter B"><br>
+
+<button onclick="calc('add')">+</button>
+<button onclick="calc('subtract')">-</button>
+<button onclick="calc('multiply')">*</button>
+<button onclick="calc('divide')">/</button>
+
+<div id="result">Result: --</div>
+
+<script>
+const API = "http://localhost:3000";
+
+async function calc(op) {
+  let a = document.getElementById("a").value;
+  let b = document.getElementById("b").value;
+
+  if (a === "" || b === "") {
+    document.getElementById("result").innerText = "Enter numbers!";
+    return;
+  }
+
+  try {
+    let res = await fetch(`${API}/${op}?a=${a}&b=${b}`);
+    let data = await res.json();
+
+    document.getElementById("result").innerText =
+      data.success ? "Result: " + data.result : data.error;
+
+  } catch {
+    document.getElementById("result").innerText = "Server error!";
+  }
+}
+</script>
+
+</body>
+</html>
